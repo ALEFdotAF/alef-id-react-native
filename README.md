@@ -13,7 +13,7 @@
 | Runtime | React Native 0.86+, React 19.1.1+ |
 | Product | ALEF ID OAuth 2.0 / OpenID Connect |
 | Repository | `https://github.com/ALEFdotAF/alef-id-react-native` |
-| Brand and login elements | [`BRAND.md`](BRAND.md) |
+| Brand and login elements | [`BRAND.md`](https://github.com/ALEFdotAF/alef-id-react-native/blob/main/BRAND.md) |
 | License | MIT |
 
 ## Contents
