@@ -1,0 +1,5 @@
+android {
+    defaultConfig {
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.example.app"
+    }
+}

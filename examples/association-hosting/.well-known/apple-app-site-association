@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "TEAMID.com.example.app"
+        ],
+        "components": [
+          {
+            "/": "/oauth/callback"
+          },
+          {
+            "/": "/signed-out"
+          }
+        ]
+      }
+    ]
+  }
+}

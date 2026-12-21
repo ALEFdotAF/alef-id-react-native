@@ -1,0 +1,8 @@
+{
+  "name": "react-native",
+  "version": "0.88.1",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts"
+}

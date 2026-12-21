@@ -1,0 +1,79 @@
+{
+  "name": "@alef/react-native-id",
+  "version": "0.1.0",
+  "description": "Official ALEF ID OAuth 2.0 and OpenID Connect SDK for React Native",
+  "keywords": [
+    "alef",
+    "react-native",
+    "oauth2",
+    "openid-connect",
+    "oidc",
+    "pkce",
+    "appauth",
+    "typescript"
+  ],
+  "author": "ALEF",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "examples",
+    "fixtures",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19.4"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=19.1.1",
+    "react-native": ">=0.86.0",
+    "react-native-app-auth": "^9.1.0",
+    "react-native-keychain": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.5",
+    "@types/react-test-renderer": "^19.1.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "react": "19.3.1",
+    "react-native": "0.88.1",
+    "react-native-app-auth": "9.1.0",
+    "react-native-keychain": "11.0.0",
+    "react-test-renderer": "19.3.1",
+    "typescript": "~5.9.3",
+    "vitest": "4.1.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ALEFdotAF/alef-id-react-native.git"
+  },
+  "homepage": "https://docs.alef.af",
+  "bugs": {
+    "url": "https://github.com/ALEFdotAF/alef-id-react-native/issues"
+  }
+}
