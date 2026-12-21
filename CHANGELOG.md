@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@alef/react-native-id` are documented here. The project uses semantic versioning; before 1.0.0, minor releases may contain breaking changes.
+All notable changes to `@alefdotaf/react-native-id` are documented here. The project uses semantic versioning; before 1.0.0, minor releases may contain breaking changes.
 
 ## Unreleased
 

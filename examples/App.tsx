@@ -5,7 +5,7 @@ import {
   ContinueWithAlefButton,
   type AlefProfile,
   type AlefAuthSession,
-} from '@alef/react-native-id'
+} from '@alefdotaf/react-native-id'
 
 const alef = new AlefIdClient({
   issuer: 'https://id.api.alef.af',

@@ -1,6 +1,6 @@
-# ALEF ID React Native SDK — `@alef/react-native-id` (0.1.0)
+# ALEF ID React Native SDK — `@alefdotaf/react-native-id` (0.1.0)
 
-**Package:** `@alef/react-native-id` · **Version:** `0.1.0` · **Runtime:** React Native 0.86+, React 19.1.1+ · **License:** MIT
+**Package:** `@alefdotaf/react-native-id` · **Version:** `0.1.0` · **Runtime:** React Native 0.86+, React 19.1.1+ · **License:** MIT
 
 > **Status:** Local source and unit-test deliverable. Live ALEF ID interoperability, OIDC certification, and public package-registry publication are not claimed; see the verification and live-integration sections below.
 
@@ -8,7 +8,7 @@
 
 | Field | Value |
 | --- | --- |
-| Package | `@alef/react-native-id` |
+| Package | `@alefdotaf/react-native-id` |
 | Version | `0.1.0` |
 | Runtime | React Native 0.86+, React 19.1.1+ |
 | Product | ALEF ID OAuth 2.0 / OpenID Connect |
@@ -49,7 +49,7 @@ These version floors follow the native peer requirements of AppAuth 9.1 and Keyc
 ## Install
 
 ```sh
-npm install @alef/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
+npm install @alefdotaf/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
 npx pod-install ios
 ```
 
@@ -62,7 +62,7 @@ import {
   AlefIdClient,
   ContinueWithAlefButton,
   type AlefAuthSession,
-} from '@alef/react-native-id'
+} from '@alefdotaf/react-native-id'
 
 const alef = new AlefIdClient({
   issuer: 'https://id.api.alef.af',
@@ -186,7 +186,7 @@ Central logout requires the current ID token and a registered `postLogoutRedirec
 ## Errors
 
 ```ts
-import { AlefIdError } from '@alef/react-native-id'
+import { AlefIdError } from '@alefdotaf/react-native-id'
 
 try {
   await alef.login()
@@ -228,7 +228,7 @@ Advanced users can supply `AlefIdClientDependencies` as the constructor's second
 `0.1.0` is the initial React Native release; there is no earlier SDK migration. Within the compatible line:
 
 ```sh
-npm install @alef/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
+npm install @alefdotaf/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
 npx pod-install ios
 ```
 

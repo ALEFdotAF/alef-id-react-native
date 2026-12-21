@@ -4,7 +4,7 @@ import {
   type AlefAuthSession,
   type AlefIdConfig,
   type AlefProfile,
-} from '@alef/react-native-id'
+} from '@alefdotaf/react-native-id'
 
 const config = {
   issuer: 'https://id.api.alef.af',

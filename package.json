@@ -1,5 +1,5 @@
 {
-  "name": "@alef/react-native-id",
+  "name": "@alefdotaf/react-native-id",
   "version": "0.1.0",
   "description": "Official ALEF ID OAuth 2.0 and OpenID Connect SDK for React Native",
   "keywords": [
