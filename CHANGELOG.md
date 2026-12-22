@@ -2,7 +2,7 @@
 
 All notable changes to `@alefdotaf/react-native-id` are documented here. The project uses semantic versioning; before 1.0.0, minor releases may contain breaking changes.
 
-## Unreleased
+## 0.1.1 - 2026-12-22
 
 ### Changed
 

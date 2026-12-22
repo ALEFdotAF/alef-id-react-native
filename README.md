@@ -1,6 +1,6 @@
-# ALEF ID React Native SDK — `@alefdotaf/react-native-id` (0.1.0)
+# ALEF ID React Native SDK — `@alefdotaf/react-native-id` (0.1.1)
 
-**Package:** `@alefdotaf/react-native-id` · **Version:** `0.1.0` · **Runtime:** React Native 0.86+, React 19.1.1+ · **License:** MIT
+**Package:** `@alefdotaf/react-native-id` · **Version:** `0.1.1` · **Runtime:** React Native 0.86+, React 19.1.1+ · **License:** MIT
 
 > **Status:** Local source and unit-test deliverable. Live ALEF ID interoperability, OIDC certification, and public package-registry publication are not claimed; see the verification and live-integration sections below.
 
@@ -9,7 +9,7 @@
 | Field | Value |
 | --- | --- |
 | Package | `@alefdotaf/react-native-id` |
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Runtime | React Native 0.86+, React 19.1.1+ |
 | Product | ALEF ID OAuth 2.0 / OpenID Connect |
 | Repository | `https://github.com/ALEFdotAF/alef-id-react-native` |
@@ -49,7 +49,7 @@ These version floors follow the native peer requirements of AppAuth 9.1 and Keyc
 ## Install
 
 ```sh
-npm install @alefdotaf/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
+npm install @alefdotaf/react-native-id@^0.1.1 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
 npx pod-install ios
 ```
 
@@ -235,7 +235,7 @@ Advanced users can supply `AlefIdClientDependencies` as the constructor's second
 `0.1.0` is the initial React Native release; there is no earlier SDK migration. Within the compatible line:
 
 ```sh
-npm install @alefdotaf/react-native-id@^0.1.0 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
+npm install @alefdotaf/react-native-id@^0.1.1 react-native-app-auth@^9.1.0 react-native-keychain@^11.0.0
 npx pod-install ios
 ```
 
