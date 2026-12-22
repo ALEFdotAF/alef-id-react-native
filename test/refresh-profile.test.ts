@@ -140,6 +140,19 @@ describe('typed profile API', () => {
     await expect(malformed.client.getProfile()).rejects.toMatchObject({ code: 'invalid_metadata' })
   })
 
+  it('rejects discovery or UserInfo responses that leave the issuer origin', async () => {
+    const redirected = createClient()
+    redirected.appAuth.authorize.mockResolvedValue(authResult())
+    await redirected.client.login()
+    redirected.fetchMock.mockResolvedValue({
+      ok: true,
+      status: 200,
+      url: 'https://evil.example.com/.well-known/openid-configuration',
+      json: async () => discovery(),
+    } as Response)
+    await expect(redirected.client.getProfile()).rejects.toMatchObject({ code: 'invalid_metadata' })
+  })
+
   it('does not expose provider response text in HTTP errors', async () => {
     const { client, appAuth, fetchMock } = createClient()
     appAuth.authorize.mockResolvedValue(authResult())

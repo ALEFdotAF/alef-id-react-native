@@ -1,6 +1,18 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
     <application>
-        <activity android:name=".MainActivity" android:exported="true">
+        <!-- Keep the host launcher activity free of OAuth HTTPS intent filters.
+             AppAuth delivers the authorization redirect to RedirectUriReceiverActivity. -->
+        <activity android:name=".MainActivity" android:exported="true" />
+        <activity
+            android:name="net.openid.appauth.RedirectUriReceiverActivity"
+            android:exported="true">
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -8,7 +20,7 @@
                 <data
                     android:scheme="https"
                     android:host="alef.af"
-                    android:pathPrefix="/oauth/callback" />
+                    android:path="/oauth/callback" />
             </intent-filter>
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />

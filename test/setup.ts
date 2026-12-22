@@ -9,6 +9,9 @@ vi.mock('react-native', () => ({
   StyleSheet: { create: <T,>(styles: T): T => styles },
   Text: 'Text',
   View: 'View',
+  Platform: { OS: 'ios' },
+  NativeModules: {} as { SettingsManager?: unknown, I18nManager?: unknown },
+  I18nManager: { localeIdentifier: 'en_US', isRTL: false },
 }))
 
 vi.mock('react-native-app-auth', () => ({

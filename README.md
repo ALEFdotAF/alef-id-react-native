@@ -71,6 +71,7 @@ const alef = new AlefIdClient({
   postLogoutRedirectUrl: 'https://alef.af/signed-out',
   scopes: ['openid', 'profile', 'email', 'offline_access'],
   keychainService: 'com.example.app.alef.refresh',
+  locale: 'en',
 })
 
 export function SignIn() {
@@ -101,7 +102,7 @@ Or call `const session = await alef.login()` directly. Only one interactive logi
 
 Every authorization uses `usePKCE: true`, `useNonce: true`, and `skipCodeExchange: false`. The SDK does not expose switches to disable them. AppAuth generates and checks state, creates the S256 challenge, performs code exchange, and handles nonce/ID-token validation in its native implementation. The SDK rejects attempts to supply `state`, `nonce`, PKCE parameters, redirect/client parameters, or `client_secret` through `additionalParameters`.
 
-`handleCallback()` additionally checks that a delivered URL has the exact configured callback base and exactly one state. If AppAuth exposes the returned state in `authorizeAdditionalParameters`, the SDK compares it with the delivered callback and clears the accepted local session on mismatch. This is defense in depth, not a replacement for AppAuth's native state check. The SDK never decodes or verifies a JWT itself.
+`handleCallback()` additionally checks that a delivered URL has the exact configured callback base and exactly one state. If AppAuth exposes the returned state in `authorizeAdditionalParameters`, the SDK compares it with the delivered callback and rejects a mismatch. A mismatched Linking URL does not clear a session that native AppAuth already accepted, because custom-scheme callbacks can be delivered by another app. This is defense in depth, not a replacement for AppAuth's native state check. The SDK never decodes or verifies a JWT itself. Authorization responses must include an ID token.
 
 Only HTTPS issuers/endpoints are accepted. Callbacks may use HTTPS App/Universal Links or an application-private custom scheme; insecure HTTP, dangerous schemes, credentials, fragments, and query-bearing configured redirects are rejected.
 
@@ -137,7 +138,7 @@ This delegates to AppAuth 9.1's `resumePendingAuthorize`. It resolves `null` whe
 ### Android App Links
 
 1. Use an HTTPS callback such as `https://alef.af/oauth/callback`.
-2. Merge `examples/android/AndroidManifest.xml` into the host manifest. The callback intent filter has `android:autoVerify="true"`, `VIEW`, `DEFAULT`, and `BROWSABLE` with the exact scheme/host/path.
+2. Merge `examples/android/AndroidManifest.xml` into the host manifest. Register the HTTPS callback and post-logout paths on `net.openid.appauth.RedirectUriReceiverActivity`, not on `MainActivity`. Each intent filter has `android:autoVerify="true"`, `VIEW`, `DEFAULT`, and `BROWSABLE` with the exact scheme, host, and path. Claiming the same URL on `MainActivity` makes Android show a disambiguation dialog and can prevent AppAuth from receiving the redirect.
 3. Publish `examples/association-hosting/.well-known/assetlinks.json` at `https://alef.af/.well-known/assetlinks.json`. Replace the example package name and SHA-256 signing-certificate fingerprint; include each release signing identity used by users.
 4. Serve the file over HTTPS with a JSON content type, without authentication or redirects. Rebuild after manifest changes and test verification on the actual signed app.
 
@@ -148,8 +149,9 @@ For a private-scheme fallback, set `redirectUrl` to a value such as `com.example
 1. Add the Associated Domains entitlement from `examples/ios/App.entitlements` to the host target, replacing `alef.af` with the callback domain.
 2. Publish `examples/association-hosting/.well-known/apple-app-site-association` at `https://alef.af/.well-known/apple-app-site-association`. Replace `TEAMID.com.example.app` with the real team and bundle identifiers.
 3. Serve the extensionless file over HTTPS as `application/json`, without authentication or redirects. Keep the path rules limited to the registered callback and post-logout paths.
-4. Merge the AppAuth and Linking forwarding methods from `examples/ios/AppDelegate.swift` into the host app's existing delegate; do not replace React Native's other lifecycle/setup code.
-5. Rebuild with the entitlement installed by the real signing profile and test on device.
+4. Merge the AppAuth and Linking forwarding methods from `examples/ios/AppDelegate.swift` into the host app's existing delegate, including `continue userActivity` so Universal Link callbacks resume the AppAuth session. Do not replace React Native's other lifecycle/setup code.
+5. On React Native 0.88 scene-based apps, also merge `examples/ios/SceneDelegate.swift`. Scene apps deliver custom-scheme and Universal Link redirects to the scene delegate; AppDelegate URL methods are not called.
+6. Rebuild with the entitlement installed by the real signing profile and test on device.
 
 For a private-scheme fallback, merge `CFBundleURLTypes` from `examples/ios/Info.plist`, use the matching `redirectUrl`, and retain the AppAuth `open url` forwarding. Universal Links do not need a custom URL scheme entry.
 
@@ -202,6 +204,8 @@ Stable codes are `configuration_error`, `cancelled`, `authorization_denied`, `au
 
 `ContinueWithAlefButton` uses React Native `Pressable`, an accessibility button role, the default accessible name **Continue with ALEF**, a system-browser hint, disabled/busy accessibility state, and a 48-point minimum touch target. It supports light/dark themes, custom styles and labels, native pressable accessibility props, `loading`, `disabled`, `onSuccess`, and `onError`. A synchronous lock prevents duplicate taps before React rerenders. The decorative mark is hidden from screen readers; pending state replaces it with an activity indicator without changing the accessible name.
 
+The button and signed-in card are localized in the five ALEF languages: English (`en`), Pashto (`ps`), Dari (`da`), Russian (`ru`), and Simplified Chinese (`zh-CN`). The component uses `locale` when the app or user selects one, otherwise the client `locale`, otherwise the device language when it is one of those five. Any other language falls back to English. Device tag `da` is Danish and therefore English; pass `da` explicitly for Dari, or use a Dari device tag such as `fa-AF` or `prs`. Pashto and Dari render right-to-left. A language selector is shown by default so the user can choose; set `showLanguageSelector={false}` to hide it. Login sends the matching `ui_locales` value to ALEF ID.
+
 ### Signed-in profile card
 
 When a session already exists (`client.getSession()`), or after `login()` succeeds, the component loads `client.getProfile()` and replaces the sign-in button with a profile card:
@@ -216,6 +220,9 @@ When a session already exists (`client.getSession()`), or after `login()` succee
 | --- | --- | --- | --- |
 | `onContinue` | `(profile: AlefProfile \| null) => void` | none | Adds the **Continue as {name}** action in the signed-in card. |
 | `showLogout` | `boolean` | `false` | Adds **Sign out**, which calls `client.logout()` and returns to the branded sign-in button. |
+| `locale` | `string` | device / client / `en` | ALEF display locale. `da` is Dari. Unsupported values use English. |
+| `showLanguageSelector` | `boolean` | `true` | Lets the user choose among the five ALEF languages. |
+| `onLocaleChange` | `(locale: AlefLocale) => void` | none | Called when the user picks a language. |
 
 If UserInfo is unavailable, the card falls back to "ALEF ID user" with **Signed in with ALEF ID**.
 

@@ -22,6 +22,8 @@ export interface AlefIdConfig {
   serviceConfiguration?: AlefServiceConfiguration
   postLogoutRedirectUrl?: string
   keychainService?: string
+  /** ALEF display locale. `da` is Dari. Unsupported values fall back to English. */
+  locale?: string
 }
 
 export interface AlefLoginOptions {

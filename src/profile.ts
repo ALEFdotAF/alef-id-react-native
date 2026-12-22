@@ -9,6 +9,27 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function assertSecureResponseUrl(
+  response: Response,
+  expectedUrl: string,
+  code: 'invalid_metadata' | 'userinfo_failed',
+  message: string,
+): void {
+  if (typeof response.url !== 'string' || response.url === '') return
+  let actual: URL
+  let expected: URL
+  try {
+    actual = new URL(response.url)
+    expected = new URL(expectedUrl)
+  } catch (error: unknown) {
+    throw new AlefIdError(code, message, { cause: error })
+  }
+  if (actual.protocol !== 'https:' || actual.username !== '' || actual.password !== ''
+    || actual.origin !== expected.origin) {
+    throw new AlefIdError(code, message)
+  }
+}
+
 async function responseJson(response: Response): Promise<unknown> {
   try {
     return await response.json()
@@ -34,6 +55,12 @@ export async function discoverUserInfo(
   if (!response.ok) {
     throw new AlefIdError('discovery_error', 'Could not load ALEF ID discovery metadata.', { status: response.status })
   }
+  assertSecureResponseUrl(
+    response,
+    `${issuer}/.well-known/openid-configuration`,
+    'invalid_metadata',
+    'ALEF ID discovery metadata failed issuer or endpoint validation.',
+  )
   const metadata = await responseJson(response)
   if (!isRecord(metadata) || typeof metadata['issuer'] !== 'string' || typeof metadata['userinfo_endpoint'] !== 'string') {
     throw new AlefIdError('invalid_metadata', 'ALEF ID discovery metadata is incomplete.')
@@ -71,6 +98,12 @@ export async function requestProfile(
   if (!response.ok) {
     throw new AlefIdError('userinfo_failed', 'Could not load the ALEF ID profile.', { status: response.status })
   }
+  assertSecureResponseUrl(
+    response,
+    endpoint,
+    'userinfo_failed',
+    'ALEF ID returned a profile from an unexpected endpoint.',
+  )
   let profile: unknown
   try {
     profile = await response.json()
