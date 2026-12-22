@@ -51,7 +51,7 @@ describe('callback handling and substitution resistance', () => {
     }))
     await expect(client.handleCallback(`${config.redirectUrl}?code=code&state=expected-state`))
       .rejects.toMatchObject({ code: 'invalid_state' })
-    expect(client.getSession()).toBeNull()
+    expect(client.getSession()).toMatchObject({ accessToken: 'access-token' })
   })
 
   it('recovers an interrupted Android authorization once', async () => {

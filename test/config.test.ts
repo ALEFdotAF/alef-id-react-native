@@ -85,4 +85,12 @@ describe('public client configuration', () => {
     expect(custom.appAuth.authorize.mock.calls[0]?.[0].scopes).toEqual(['openid', 'profile', 'email'])
     expect(custom.appAuth.authorize.mock.calls[0]?.[0].redirectUrl).toBe('com.example.app:/oauth2redirect')
   })
+
+  it('sends the resolved ALEF locale as ui_locales and maps Dari to fa-AF', async () => {
+    const localized = createClient({ ...config, locale: 'da' })
+    localized.appAuth.authorize.mockResolvedValue(authResult())
+    await localized.client.login()
+    expect(localized.client.getLocale()).toBe('da')
+    expect(localized.appAuth.authorize.mock.calls[0]?.[0].additionalParameters).toEqual({ ui_locales: 'fa-AF' })
+  })
 })

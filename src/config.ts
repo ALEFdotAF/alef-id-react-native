@@ -4,6 +4,7 @@ import type {
   ServiceConfiguration,
 } from 'react-native-app-auth'
 import { AlefIdError } from './errors.js'
+import { alefUiLocales, detectAlefLocale, type AlefLocale } from './locale.js'
 import type { AlefIdConfig, AlefLoginOptions } from './types.js'
 
 export interface NormalizedConfig {
@@ -14,6 +15,7 @@ export interface NormalizedConfig {
   serviceConfiguration?: ServiceConfiguration
   postLogoutRedirectUrl?: string
   keychainService?: string
+  locale: AlefLocale
 }
 
 const protectedParameters = new Set([
@@ -91,6 +93,7 @@ export function normalizeConfig(config: AlefIdConfig): NormalizedConfig {
       ? {}
       : { postLogoutRedirectUrl: secureUrl(config.postLogoutRedirectUrl, 'postLogoutRedirectUrl', true) }),
     ...(config.keychainService === undefined ? {} : { keychainService: config.keychainService }),
+    locale: detectAlefLocale(config.locale),
   }
 }
 
@@ -108,13 +111,17 @@ export function additionalParameters(options: AlefLoginOptions): Record<string, 
 
 export function authConfiguration(config: NormalizedConfig, options: AlefLoginOptions): AuthConfiguration {
   const parameters = additionalParameters(options)
+  const localizedParameters = {
+    ...(parameters ?? {}),
+    ...(parameters?.['ui_locales'] === undefined ? { ui_locales: alefUiLocales(config.locale) } : {}),
+  }
   return {
     issuer: config.issuer,
     ...(config.serviceConfiguration === undefined ? {} : { serviceConfiguration: config.serviceConfiguration }),
     clientId: config.clientId,
     redirectUrl: config.redirectUrl,
     scopes: [...config.scopes],
-    ...(parameters === undefined ? {} : { additionalParameters: parameters }),
+    additionalParameters: localizedParameters,
     usePKCE: true,
     useNonce: true,
     skipCodeExchange: false,

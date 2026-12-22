@@ -22,6 +22,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate, RNAppAuthAuthorizationFlo
         continue userActivity: NSUserActivity,
         restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void
     ) -> Bool {
-        RCTLinkingManager.application(application, continue: userActivity, restorationHandler: restorationHandler)
+        if userActivity.activityType == NSUserActivityTypeBrowsingWeb,
+           let url = userActivity.webpageURL,
+           let authorizationFlowManagerDelegate,
+           authorizationFlowManagerDelegate.resumeExternalUserAgentFlow(with: url) {
+            return true
+        }
+        return RCTLinkingManager.application(
+            application,
+            continue: userActivity,
+            restorationHandler: restorationHandler
+        )
     }
 }

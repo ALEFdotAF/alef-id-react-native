@@ -87,6 +87,10 @@ export class AlefIdClient {
     return this.session === undefined ? null : { ...this.session, scopes: [...this.session.scopes] }
   }
 
+  getLocale(): string {
+    return this.config.locale
+  }
+
   async login(options: AlefLoginOptions = {}): Promise<AlefAuthSession> {
     if (this.pendingLogin !== undefined) return this.pendingLogin
     const authorization = this.appAuth.authorize(authConfiguration(this.config, options))
@@ -243,8 +247,17 @@ export class AlefIdClient {
     if (!Array.isArray(result.scopes) || result.scopes.some((scope) => typeof scope !== 'string')) {
       throw new AlefIdError('invalid_token_response', 'ALEF ID returned invalid granted scopes.')
     }
+    if (result.scopes.length > 0 && !result.scopes.includes('openid')) {
+      throw new AlefIdError('invalid_token_response', 'ALEF ID returned granted scopes without openid.')
+    }
+    if (typeof result.idToken !== 'string' || result.idToken === '') {
+      throw new AlefIdError('invalid_token_response', 'ALEF ID returned an authorization response without an ID token.')
+    }
     const session = validSession(result, result.scopes)
-    await this.replaceRefreshCredential(result.refreshToken === '' ? null : result.refreshToken)
+    const refreshToken = typeof result.refreshToken === 'string' && result.refreshToken !== ''
+      ? result.refreshToken
+      : null
+    await this.replaceRefreshCredential(refreshToken)
     this.session = session
     return this.getSession() as AlefAuthSession
   }
@@ -337,7 +350,6 @@ export class AlefIdClient {
   private async validateReturnedState(result: AuthorizeResult, state: string | undefined): Promise<void> {
     const returnedState = result.authorizeAdditionalParameters?.['state']
     if (state !== undefined && returnedState !== undefined && returnedState !== state) {
-      await this.clearLocal()
       throw new AlefIdError('invalid_state', 'The native authorization state does not match the callback.')
     }
   }

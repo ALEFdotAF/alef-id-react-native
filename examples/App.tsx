@@ -16,6 +16,9 @@ const alef = new AlefIdClient({
   keychainService: 'af.alef.app.alef.refresh',
 })
 
+// ContinueWithAlefButton detects the device language among en, ps, da, ru, and zh-CN,
+// falls back to English, and lets the user pick a language. Pass locale="da" for Dari.
+
 export function AccountScreen() {
   const [session, setSession] = useState<AlefAuthSession | null>(alef.getSession())
   const [profile, setProfile] = useState<AlefProfile | null>(null)

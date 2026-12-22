@@ -82,6 +82,30 @@ describe('login and secure credential lifecycle', () => {
     expect(client.getSession()).toBeNull()
   })
 
+  it('rejects granted scopes that omit openid', async () => {
+    const { client, appAuth } = createClient()
+    appAuth.authorize.mockResolvedValue(authResult({ scopes: ['profile'] }))
+    await expect(client.login()).rejects.toMatchObject({ code: 'invalid_token_response' })
+    expect(client.getSession()).toBeNull()
+  })
+
+  it('rejects an authorization response that omits the OIDC ID token', async () => {
+    const { client, appAuth, refreshTokenStore } = createClient()
+    appAuth.authorize.mockResolvedValue(authResult({ idToken: '' }))
+    await expect(client.login()).rejects.toMatchObject({ code: 'invalid_token_response' })
+    expect(refreshTokenStore.set).not.toHaveBeenCalled()
+    expect(client.getSession()).toBeNull()
+  })
+
+  it('treats a missing native refresh credential as absent instead of writing it', async () => {
+    const { client, appAuth, refreshTokenStore } = createClient()
+    appAuth.authorize.mockResolvedValue(authResult({ refreshToken: undefined as unknown as string }))
+    await client.login()
+    expect(refreshTokenStore.set).not.toHaveBeenCalled()
+    expect(refreshTokenStore.clear).toHaveBeenCalledTimes(1)
+    expect(client.getSession()?.accessToken).toBe('access-token')
+  })
+
   it('does not create a session when secure storage fails', async () => {
     const { client, appAuth, refreshTokenStore } = createClient()
     appAuth.authorize.mockResolvedValue(authResult())

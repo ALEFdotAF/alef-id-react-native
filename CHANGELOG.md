@@ -8,11 +8,17 @@ All notable changes to `@alefdotaf/react-native-id` are documented here. The pro
 
 - Redesigned `ContinueWithAlefButton` with the bundled ALEF logo mark and brand palette.
 - The component checks `client.getSession()` / `client.getProfile()` and shows a signed-in ALEF ID profile card after login.
+- Android App Link examples now register HTTPS redirects on AppAuth `RedirectUriReceiverActivity` with exact paths.
+- iOS examples forward Universal Link callbacks to AppAuth and include a SceneDelegate path for React Native 0.88.
+- A mismatched `handleCallback()` state no longer clears a session that native AppAuth already accepted.
+- Authorization now requires an ID token, and a missing native refresh credential is treated as absent.
+- Discovery and UserInfo reject HTTPS responses whose final URL leaves the requested origin.
 
 ### Added
 
 - `onContinue` and `showLogout` props for the signed-in profile card.
 - Bundled `assets/alef-mark.png` logo asset.
+- Five-language UI for `ContinueWithAlefButton`: English, Pashto, Dari, Russian, and Simplified Chinese, with device detection, explicit `locale`, user selection, English fallback, and RTL for Pashto and Dari.
 
 ## 0.1.0 — 2026-11-29
 
